@@ -1,122 +1,29 @@
-import type { Metadata } from 'next';
-import HeroSection from '@/components/sections/HeroSection';
-import NetworkSection from '@/components/sections/WhereSection';
-import WhatWeDoSection from '@/components/sections/WhatWeDoSection';
-import NewsSection from '@/components/sections/NewsSection';
-import NewsletterBand from '@/components/sections/NewsletterBand';
-import type { NewsCard } from '@/types';
-import FocusSection from '@/components/sections/FocusSection';
-import type { FocusSlide } from '@/components/sections/FocusSection';
-import { info } from 'console';
+﻿import type { Metadata } from 'next';
+import { areas, projects, stories } from '@/lib/site-content';
+import { ActionLink, DraftNote, ProjectCard, Section, StoryCard, SupportSteps } from '@/components/site/SiteParts';
+import { HomeLanding } from '@/components/site/HomeLanding';
+import { NewsletterForm } from '@/components/site/Forms';
+import areaStyles from './HomeAreas.module.css';
 
-export const metadata: Metadata = {
-  title: 'Home',
-  description:
-    'We improve the quality of life for the most vulnerable children including those with disabilities.',
-};
-
-// Static seed data — replace with API fetch when backend is ready.
-// Example: const { data: news } = await fetchNews(4);
-const NEWS_CARDS: NewsCard[] = [
-  {
-    id: '1',
-    title:
-      'Get involved and change a life! ',
-    href: '/news/teach-for-ukraine-stability',
-    imageSrc:
-      '/media/news/DSC05969.jpg',
-    imageAlt: 'Get involved with FAE and change a life',
-    date: '2026-01-15',
-    category: 'Impact',
-  },
-  {
-    id: '2',
-    title:
-      'Participatory approach helped to identify three priority projects at Chemka Village School in Tanzania',
-    href: '/news/steam-journey-system-change',
-    imageSrc:
-      '/media/news/IMG_7228.jpg',
-    imageAlt: 'Chemka Village School in Tanzania',
-    date: '2026-02-03',
-    category: 'Impact',
-  },
-  {
-    id: '3',
-    title:
-      'Women and young people at Rundugai Village in Kilimanjaro region are geared towards improving access to education for children',
-    href: '/news/future-of-education-youth',
-    imageSrc:
-      '/media/news/IMG-20161014-WA0025.jpg',
-    imageAlt: 'Access to education for children',
-    date: '2025-06-20',
-    category: 'Impact',
-  },
-  {
-    id: '4',
-    title:
-      'Why not join our Board of Directors?',
-    href: '/news/action-learning-framework-colombia',
-    imageSrc:
-      '/media/news/join-the-board.jpg',
-    imageAlt: 'Teachers in a professional development workshop in Colombia',
-    date: '2026-02-10',
-    category: 'Recruiting',
-  },
-];
-
-const SPOTLIGHT_SLIDES: FocusSlide[] = [
-  {
-    id: '1',
-    imageSrc: 'https://mariosonline.site/images/fae/slide-1.jpg',
-    imageAlt: 'Description of image one',
-    heading: 'Join our team and make a difference',
-    body: 'We are currently recruiting more Board members and Advisers. \nIf you are interested to become our Board member or Adviser, please  send a letter of interest and your CV to us today at email: info@thefaeafrica.org.',
-    ctaLabel: 'Learn More',
-    ctaHref: '/your-link',
-  },
-  {
-    id: '2',
-    imageSrc: 'https://mariosonline.site/images/fae/slide-2.jpg',
-    imageAlt: 'Description of image two',
-    heading: 'Your Second Focus Heading',
-    body: 'Write a short description here about this focus item. Keep it concise and compelling.',
-    ctaLabel: 'Take Action',
-    ctaHref: '/your-link',
-  },
-  {
-    id: '3',
-    imageSrc: 'https://mariosonline.site/images/fae/slide-3.jpg',
-    imageAlt: 'Description of image three',
-    heading: 'Your Third Focus Heading',
-    body: 'Write a short description here about this focus item. Keep it concise and compelling.',
-    ctaLabel: 'Get Involved',
-    ctaHref: '/your-link',
-  },
-  {
-    id: '4',
-    imageSrc: 'https://mariosonline.site/images/fae/slide-4.jpg',
-    imageAlt: 'Description of image four',
-    heading: 'Your Fourth Focus Heading',
-    body: 'Write a short description here about this focus item. Keep it concise and compelling.',
-    ctaLabel: 'Find Out More',
-    ctaHref: '/your-link',
-  },
-];
+export const metadata: Metadata = { title: 'Every child deserves a place to learn' };
 
 export default function HomePage() {
-  return (
-    <>
-      <HeroSection
-        headline="Our vision is of a world that is truly inclusive, supportive, protective and better for all children and young people."
-      />
-      <FocusSection title="Our Focus" slides={SPOTLIGHT_SLIDES} />
-      <NetworkSection />
-      <WhatWeDoSection
-        thumbnailSrc="/media/video-thumbnails/what-we-do.jpg"
-        videoUrl="https://www.youtube.com/embed/Z-EDVBEiNwQ"
-      />
-      <NewsSection cards={NEWS_CARDS} />
-      <NewsletterBand />
-    </>
-  );
+  return <>
+    <HomeLanding />
+    <section className="stats-band" aria-label="Figures from the website draft"><div className="container"><div className="stats-grid"><div><strong>85</strong><span>children enrolled in Esilalei</span></div><div><strong>40</strong><span>seats in the first classroom</span></div><div><strong>14</strong><span>schools where FAE works [confirm]</span></div></div><p className="stats-note">Draft figures · reporting dates to be confirmed</p></div></section>
+    <Section id="areas" eyebrow="What we do" title="Six areas of work">
+      <div className="areas-grid">{areas.map(area => <article className={`area-card ${areaStyles.card}`} key={area.id}>
+        <header className={areaStyles.header}><h3><a href={`/work#${area.id}`}>{area.title}</a></h3></header>
+        <div className={areaStyles.body}>
+          <p>{area.summary}</p>
+          <a className="text-link" href={`/work#${area.id}`}>Explore this work <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>)}</div>
+    </Section>
+    <Section eyebrow="Our projects" title="Where we work now"><div className="card-grid">{[projects[0], projects[1], projects[5]].map(project => <ProjectCard key={project.slug} project={project} />)}</div><div className="section-end"><ActionLink href="/projects" secondary>Explore all projects</ActionLink></div></Section>
+    <Section eyebrow="How your support works" title="From your gift to a classroom" tone="cream"><SupportSteps /></Section>
+    <Section id="visit" eyebrow="Visit" title="Passing by? Stop at our school."><div className="split-content"><div><p>Visit the projects and the communities behind them.</p><DraftNote>Where to find us, when to come, how to visit respectfully, photo rules, and how to give on the spot.</DraftNote><ActionLink href="/projects#visit">Plan your visit</ActionLink></div><div className="visit-graphic" data-placeholder="graphic"><span aria-hidden="true">↗</span><p>School visit illustration<br /><small>Graphic to add</small></p></div></div></Section>
+    <Section id="updates" eyebrow="Latest updates" title="What is happening now"><div className="card-grid">{stories.map(story => <StoryCard key={story.slug} story={story} />)}</div><div className="section-end"><ActionLink href="/news" secondary>All stories & news</ActionLink></div></Section>
+    <Section id="newsletter" eyebrow="Newsletter sign-up" title="Stay Connected" tone="olive"><div className="split-content"><p className="lead">Building inclusive learning spaces with communities in Tanzania. Follow the projects and the people behind them.</p><NewsletterForm /></div></Section>
+  </>;
 }

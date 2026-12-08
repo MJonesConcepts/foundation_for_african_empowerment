@@ -1,0 +1,178 @@
+.map {
+  width: 75%;
+  zoom: .75;
+  justify-self: center;
+  min-width: 0;
+  margin: 0;
+}
+
+.viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #fff;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: zoom-in;
+}
+
+.viewport.zoomed {
+  touch-action: none;
+  cursor: grab;
+}
+
+.viewport.zoomed:active {
+  cursor: grabbing;
+}
+
+.stage {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform .24s ease-out;
+}
+
+.stage.dragging {
+  transition: none;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.locations {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.leader,
+.leaderHalo {
+  fill: none;
+  pointer-events: none;
+}
+
+.leaderHalo {
+  stroke: #fff;
+  stroke-width: calc(4px * var(--inverse-zoom, 1));
+  stroke-opacity: .85;
+}
+
+.leader {
+  stroke: #464b2a;
+  stroke-width: calc(1.5px * var(--inverse-zoom, 1));
+}
+
+.spot {
+  outline: none;
+  text-decoration: none;
+}
+
+.spotHalo {
+  fill: #e8ac39;
+  fill-opacity: .4;
+}
+
+.spotDot {
+  fill: #b84b14;
+  stroke: #fff;
+  stroke-width: calc(2px * var(--inverse-zoom, 1));
+}
+
+.hitTarget {
+  fill: transparent;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.labelAnchor {
+  overflow: visible;
+}
+
+.spotLabel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 5px 8px;
+  border: 1.5px solid #464b2a;
+  border-radius: 5px;
+  background: #fffdf6;
+  color: #30391f;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 25%);
+  font: 700 12px/1.2 Arial, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  pointer-events: auto;
+  transform: scale(var(--inverse-zoom, 1)) translate(-50%, -50%);
+  transform-origin: 0 0;
+}
+
+.spot:hover .spotLabel,
+.spot:focus-visible .spotLabel,
+.spot[aria-pressed='true'] .spotLabel {
+  background: #464b2a;
+  color: #fff;
+  border-color: #fff;
+}
+
+.spot:focus-visible .spotLabel {
+  outline: 3px solid #d9931c;
+  outline-offset: 2px;
+}
+
+.spot:hover .spotDot,
+.spot:focus-visible .spotDot,
+.spot[aria-pressed='true'] .spotDot {
+  fill: #464b2a;
+}
+
+.hint {
+  display: block;
+  margin-bottom: 2px;
+  font-size: .72rem;
+  text-align: left;
+}
+
+.credit {
+  margin-top: 5px;
+  font-size: .62rem;
+  line-height: 1.5;
+  color: #fff;
+  text-align: right;
+  text-shadow: 0 1px 3px #000;
+}
+
+.credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.credit a:focus-visible,
+.viewport:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage { transition: none; }
+}

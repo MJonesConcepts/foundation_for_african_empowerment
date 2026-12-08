@@ -26,6 +26,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   metadataBase: new URL(SITE_URL),
+  icons: { icon: '/shared/fae-logo.svg' },
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -33,7 +34,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    site: '@teachforall',
   },
 };
 
@@ -45,6 +45,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${lato.variable} ${montserrat.variable}`}>
       <body>
+        <a className="skip-link" href="#main-content">Skip to content</a>
         <Header />
         <main id="main-content">{children}</main>
         <Footer />

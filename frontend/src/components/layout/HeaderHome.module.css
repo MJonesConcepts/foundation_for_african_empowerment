@@ -1,0 +1,280 @@
+.spacer {
+  height: 69px;
+}
+
+:global(.site-header).header {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  height: 69px;
+  box-shadow: none;
+  transition: height .35s, background .3s, box-shadow .3s;
+}
+
+.header :global(.brand-stripe) {
+  transition: height .35s, opacity .2s;
+}
+
+.header :global(.brand-row) {
+  min-height: 64px;
+  height: 64px;
+  padding-block: 9px;
+  transition: height .35s, min-height .35s, padding .35s;
+}
+
+.header :global(.brand-tagline) {
+  display: block;
+  border: 0;
+  padding-left: 0;
+}
+
+.header :global(.brand-logo) {
+  position: absolute;
+  top: calc(100% + 16px);
+  left: max(32px, calc((100% - 1180px) / 2));
+  z-index: 2;
+  transition: top .35s;
+}
+
+.header :global(.brand-logo img) {
+  transition: width .35s, height .35s;
+}
+
+.header :global(.brand-tagline),
+.header :global(.header-tools > :not(.menu-toggle)) {
+  transition: opacity .2s, visibility .2s;
+}
+
+.header :global(.button) {
+  border-radius: 6px;
+}
+
+.header :global(.primary-nav) {
+  position: absolute;
+  top: 100%;
+  inset-inline: 0;
+  border: 0;
+  background: transparent;
+  transition: top .35s;
+}
+
+.header :global(.nav-row) {
+  min-height: 112px;
+  padding-left: 270px;
+  justify-content: flex-end;
+  gap: 22px;
+  transition: min-height .35s, padding .35s;
+}
+
+.header :global(.nav-group > summary),
+.header :global(.nav-group > summary span),
+.header :global(.nav-direct),
+.header :global(.nav-location) {
+  color: #fff;
+  text-shadow: 0 1px 4px rgb(0 0 0 / 55%);
+  transition: color .15s;
+}
+
+.header :global(.nav-location) {
+  margin-left: 0;
+}
+
+.header :global(.nav-dropdown) {
+  color: var(--fae-dark);
+  border-radius: 6px;
+}
+
+.header.scrolled {
+  height: 80px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgb(0 0 0 / 15%);
+}
+
+.header.scrolled :global(.brand-stripe) {
+  height: 0;
+  opacity: 0;
+}
+
+.header.scrolled :global(.brand-row) {
+  height: 0;
+  min-height: 0;
+  padding-block: 0;
+}
+
+.header.scrolled :global(.brand-tagline),
+.header.scrolled :global(.header-tools > :not(.menu-toggle)) {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.header.scrolled :global(.brand-logo) {
+  top: 10px;
+}
+
+.header.scrolled :global(.brand-logo img) {
+  width: 172.5px;
+  height: 60px;
+}
+
+.header.scrolled :global(.primary-nav) {
+  top: 0;
+}
+
+.header.scrolled :global(.nav-row) {
+  min-height: 80px;
+  padding-left: 220px;
+}
+
+.header.scrolled :global(.nav-group > summary),
+.header.scrolled :global(.nav-group > summary span),
+.header.scrolled :global(.nav-direct),
+.header.scrolled :global(.nav-location) {
+  color: #000;
+  text-shadow: none;
+}
+
+@media (max-width: 1200px) {
+  .header :global(.menu-toggle) {
+    position: absolute;
+    top: calc(100% + 28px);
+    right: max(32px, calc((100% - 1180px) / 2));
+    z-index: 3;
+    display: inline-flex;
+    color: #fff;
+    font-size: 28px;
+  }
+
+  .header :global(.primary-nav) {
+    display: none;
+    top: calc(100% + 112px);
+    max-height: calc(100dvh - 190px);
+    overflow-y: auto;
+    background: rgb(37 42 36 / 97%);
+  }
+
+  .header :global(.primary-nav.nav-open) {
+    display: block;
+  }
+
+  .header :global(.nav-row) {
+    display: block;
+    min-height: 0;
+    padding: 12px 0;
+  }
+
+  .header :global(.nav-group) {
+    border-bottom: 1px solid rgb(255 255 255 / 18%);
+  }
+
+  .header :global(.nav-group > summary) {
+    justify-content: space-between;
+    padding: 15px 3px;
+  }
+
+  .header :global(.nav-direct) {
+    display: block;
+  }
+
+  .header :global(.nav-dropdown) {
+    position: static;
+    width: 100%;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  .header :global(.nav-location) {
+    display: block;
+    padding: 10px 3px;
+  }
+
+  .header.scrolled :global(.menu-toggle) {
+    top: 18px;
+    color: #000;
+  }
+
+  .header.scrolled :global(.primary-nav) {
+    top: 80px;
+    max-height: calc(100dvh - 80px);
+    background: #fff;
+    box-shadow: 0 6px 12px rgb(0 0 0 / 12%);
+  }
+
+  .header.scrolled :global(.nav-row) {
+    min-height: 0;
+    padding: 12px 0;
+  }
+
+  .header.scrolled :global(.nav-group) {
+    border-bottom-color: var(--line);
+  }
+}
+
+@media (max-width: 800px) {
+  .header :global(.brand-logo) {
+    left: 20px;
+  }
+
+  .header :global(.menu-toggle) {
+    top: calc(100% + 22px);
+    right: 20px;
+  }
+
+  .header :global(.primary-nav) {
+    top: calc(100% + 96px);
+  }
+
+  .header.scrolled {
+    height: 72px;
+  }
+
+  .header.scrolled :global(.brand-logo) {
+    top: 12px;
+  }
+
+  .header.scrolled :global(.brand-logo img) {
+    width: 138px;
+    height: 48px;
+  }
+
+  .header.scrolled :global(.menu-toggle) {
+    top: 14px;
+  }
+
+  .header.scrolled :global(.primary-nav) {
+    top: 72px;
+    max-height: calc(100dvh - 72px);
+  }
+}
+
+@media (max-width: 600px) {
+  .header :global(.brand-row) {
+    gap: 8px;
+  }
+
+  .header :global(.brand-tagline) {
+    font-size: .64rem;
+    line-height: 1.5;
+  }
+
+  .header :global(.brand-logo) {
+    left: 18px;
+  }
+
+  .header :global(.menu-toggle) {
+    top: calc(100% + 18px);
+    right: 18px;
+  }
+
+  .header :global(.primary-nav) {
+    top: calc(100% + 84px);
+  }
+}
+
+@media (max-width: 360px) {
+  .header :global(.brand-logo) { left: 14px; }
+  .header :global(.menu-toggle) { right: 14px; }
+  .header :global(.brand-tagline) { font-size: .6rem; }
+  .header.scrolled :global(.brand-logo) { top: 15px; }
+  .header.scrolled :global(.brand-logo img) { width: 120px; height: 42px; }
+}

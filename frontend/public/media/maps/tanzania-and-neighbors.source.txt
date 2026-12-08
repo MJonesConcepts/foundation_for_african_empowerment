@@ -1,0 +1,19 @@
+Asset: tanzania-and-neighbors.jpg
+Title: Political Map of Tanzania
+Publisher / credit: Nations Online Project
+Source page: https://nationsonline.org/oneworld/map/tanzania-political-map.htm
+Original image: https://nationsonline.org/maps/tanzania-political-map.jpg
+Underlying map source, as credited by the publisher: UN Cartographic Section
+Retrieved: 2026-10-19
+Native resolution: 1200 x 1374 pixels
+
+The publisher permits educational use with reference to the Nations Online Project.
+This map provides geographic context for FAE's education and community work.
+The on-page caption links to the source page. All original credits remain visible.
+
+The downloaded JPEG is unmodified and displayed in full, without cropping or added
+markers, buttons or panels. Its country labels show Kenya, Uganda, Rwanda, Burundi,
+Democratic Republic of the Congo, Zambia, Malawi and Mozambique. It also shows
+towns, national parks, reserves, lakes, rivers, islands, roads and railways.
+The existing direct zoom and pan interactions are unchanged.
+The user's original map_of_tanzania.webp and earlier reference assets are preserved.

@@ -1,73 +1,10 @@
 import Link from 'next/link';
-import { FOOTER_COLUMNS, SOCIAL_LINKS } from '@/lib/constants';
-import LogoSvg from '@/components/icons/LogoSvg';
-import styles from './Footer.module.css';
+import { contact, navigation } from '@/lib/site-content';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
-  return (
-    <footer className={styles.footer}>
-      <div className={styles.container}>
-        {/* ── Nav Columns ─────────────────────────────────── */}
-        <div className={styles.columns}>
-          {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading} className={styles.col}>
-              <h6 className={styles.colHeading}>
-                {col.href ? (
-                  <Link href={col.href}>{col.heading}</Link>
-                ) : (
-                  col.heading
-                )}
-              </h6>
-              <ul className={styles.colList}>
-                {col.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className={styles.colLink}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <hr className={styles.divider} />
-
-        {/* ── Bottom Row ──────────────────────────────────── */}
-        <div className={styles.bottomRow}>
-          <Link href="/" aria-label="Foundation for African Empowerment Home" className={styles.footerLogo}>
-            <LogoSvg variant="white" />
-          </Link>
-
-          <p className={styles.copyright}>
-            © {year} Foundation for African Empowerment —{' '}
-            <Link href="/privacy-policy">Privacy Policy</Link>
-            {' '}|{' '}
-            <Link href="/financials">Financials</Link>
-          </p>
-
-          <div className={styles.social}>
-            {SOCIAL_LINKS.map((s) => (
-              <a
-                key={s.platform}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={s.platform}
-                className={styles.socialLink}
-              >
-                {/* Replace with proper icon library or SVGs */}
-                {s.icon === 'facebook' && 'f'}
-                {s.icon === 'x-twitter' && '𝕏'}
-                {s.icon === 'instagram' && '◎'}
-                {s.icon === 'linkedin' && 'in'}
-              </a>
-            ))}
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
+  return <footer className="site-footer"><div className="container">
+    <div className="footer-top"><div><Link href="/" className="footer-brand"><img src="/shared/fae-logo.svg" width="260" height="90" alt="Foundation for African Empowerment home" /></Link><p>Building inclusive learning spaces<br />with communities in Tanzania.</p></div><div><h2>Contact</h2><p>P.O. Box 116, Duluti<br />Arusha, Tanzania</p><a href={contact.phoneHref}>{contact.phone}</a><a href={contact.whatsapp}>Call / WhatsApp ↗</a><a href={`mailto:${contact.email}`}>{contact.email}</a></div><div><h2>Follow</h2><a href={contact.instagram} target="_blank" rel="noopener noreferrer">Instagram ↗</a><p className="small">@foundation_african_empowerment</p><Link href="/#newsletter">Newsletter sign-up ↗</Link></div></div>
+    <div className="footer-navigation">{navigation.map(group => <div key={group.href}><h3><Link href={group.href}>{group.title}</Link></h3>{group.links.slice(0, 5).map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}</div>)}</div>
+    <div className="footer-bottom"><p>© {new Date().getFullYear()} Foundation for African Empowerment</p><div><Link href="/transparency#privacy">Privacy</Link><Link href="/transparency#child-protection">Child protection</Link><Link href="/transparency#reports">Reports</Link></div></div>
+  </div></footer>;
 }

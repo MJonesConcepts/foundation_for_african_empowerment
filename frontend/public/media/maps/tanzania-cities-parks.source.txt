@@ -1,0 +1,15 @@
+Asset: tanzania-cities-parks.jpg
+Title: Tanzania Map - Cities and Parks
+Publisher / credit: GISGeography
+Source page: https://gisgeography.com/tanzania-map/
+Original image: https://gisgeography.com/wp-content/uploads/2017/09/Tanzania-Map.jpg
+Attribution instructions: https://gisgeography.com/how-to-cite/
+Retrieved: 2026-10-19
+Native resolution: 1200 x 1236 pixels
+
+The source page explicitly permits educational and commercial use with attribution.
+The attribution instructions require a hyperlink to the original source page below
+or next to the image. The interactive map's caption provides that hyperlink.
+
+The downloaded JPEG is unmodified. The website supports direct zooming and panning.
+The original user-provided map_of_tanzania.webp is preserved separately.

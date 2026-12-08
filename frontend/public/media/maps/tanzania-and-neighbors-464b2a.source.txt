@@ -1,0 +1,22 @@
+Asset: tanzania-and-neighbors-464b2a.png
+Derived from: tanzania-and-neighbors.jpg (preserved original)
+Title: Political Map of Tanzania
+Original publisher / credit: Nations Online Project
+Source page: https://nationsonline.org/oneworld/map/tanzania-political-map.htm
+Original image: https://nationsonline.org/maps/tanzania-political-map.jpg
+Original publication permission: Educational use with reference to Nations Online.
+Edited: 2026-10-19
+Resolution: 1200 x 1374 pixels, unchanged from the original.
+
+User-requested adaptation: Recolor the neighboring-country fills to #464B2A
+(RGB 70, 75, 42), using the previously approved direct pixel recolor method.
+
+Method: Direct pixel recolor of the original decoded raster, saved as lossless PNG.
+Country-fill regions are isolated from the original colors and connected areas.
+Background transition pixels are adjusted around existing lettering and borders.
+The image is not redrawn, rescaled or cropped. The legend, inset globe, compass,
+Tanzania's interior, water, cartographic geometry, and original credits remain.
+All pixels outside the recoloring mask are copied unchanged from the original.
+
+The original map and previous forest-green variant remain on disk. The existing
+direct zoom, drag, keyboard and reset interactions are unchanged.

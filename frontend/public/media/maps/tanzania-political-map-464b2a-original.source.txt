@@ -1,0 +1,36 @@
+Asset: tanzania-political-map-464b2a-original.png
+Source: D:/SSDOffload/Downloads/FAE/tanzania-political-map.jpg
+Source SHA256: 4655ba7f1cdb8c035eecde7bde01ff7674b1d2d6f1ab5e005510d0b6ab3f8254
+Title: Political Map of Tanzania
+Original publisher / credit: Nations Online Project
+Source page: https://nationsonline.org/oneworld/map/tanzania-political-map.htm
+Original publication permission: Educational use with reference to Nations Online.
+Edited: 2026-10-19
+Native dimensions: 1200 x 1374 pixels (unchanged).
+
+The user specifically requested their local tanzania-political-map.jpg as the
+source, rather than a previous downloaded map or recolored derivative. The local
+JPG differs from the previously downloaded tanzania-and-neighbors.jpg. This PNG
+was decoded directly from the user-supplied JPG and has no intermediate image
+recompression, resizing, cropping, sharpening, or image generation.
+
+Requested fill: #464B2A, RGB (70, 75, 42), for the neighboring countries.
+Method: Direct raster recolor. Connected original background regions are combined
+with a second mask that bridges thin ink and river strokes. Enclosed fill regions
+are included so lettering counters and gaps between the black border dashes do
+not trap the original yellow. Original border shadows are included in the mask.
+Existing foreground coverage supplies the transition to the new background.
+White and gold foreground matching is limited to the original legend, credit,
+and gold-label locations to avoid pale speckling around black dashes or lettering.
+The legend retains its rounded outline; the inset globe and compass are protected.
+
+Verification: Lossless PNG round trip at native dimensions; 1,257,406 source pixels
+outside the recolor mask copied unchanged; all 26,619 dark pixels with maximum
+RGB channel below 38 unchanged. Protected legend, interior, water, Kilimanjaro,
+inset globe, and compass checks passed. All eight neighboring-country fill samples
+match the requested RGB exactly. Magnified inspection and pixel scans of the
+Uganda-Rwanda, Congo, and Malawi-Zambia border areas found no pale-yellow remnants.
+
+The original source and prior variants remain unchanged on disk. The site uses
+this new filename to avoid displaying a cached earlier recolor. Existing map
+zoom, panning, keyboard support, hero video, text, and buttons are unchanged.

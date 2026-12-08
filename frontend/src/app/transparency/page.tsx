@@ -1,0 +1,17 @@
+import type { Metadata } from 'next';
+import { contact } from '@/lib/site-content';
+import { ActionLink, PageIntro, Section, DraftNote, CallToAction } from '@/components/site/SiteParts';
+
+export const metadata: Metadata = { title: 'Transparency & Policies', description: 'Annual reports, use of funds, governance, child protection, photo consent and privacy.' };
+
+export default function TransparencyPage() {
+  return <>
+    <PageIntro eyebrow="Transparency" title="Open about our work" description="Annual reports, use of funds, governance, child protection and privacy." />
+    <Section id="reports" eyebrow="Annual reports" title="Reports and documents"><div className="document-list">{['2020 Annual Report', '2021–2025 Annual Reports', 'FAE case statement', 'FAE brochure'].map(title => <article key={title}><div><h3>{title}</h3><p className="small muted">[Year and publication status to confirm]</p></div><span className="document-status">PDF to add</span></article>)}</div><p>To request a report, email <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></Section>
+    <Section id="funds" eyebrow="Use of funds" title="Where the money goes" tone="cream"><div className="prose"><p>FAE explains how each gift is used. Every project page shows the needs and their cost, the funding progress and a dated update. Sponsors receive a report when their project is completed.</p><DraftNote>Add the share of spending that goes to projects only if FAE can show it with a report. Confirm current needs, costs and progress.</DraftNote><ActionLink href="/projects" secondary>See the projects</ActionLink></div></Section>
+    <Section id="governance" eyebrow="Governance" title="People and accountability"><p className="prose">FAE is led by a General Assembly, a Board of Directors and a Management Team. The Executive Director is the chief executive and legal representative.</p><DraftNote>Registration: type, number and year. Current Board, General Assembly and legal representative details.</DraftNote><ActionLink href="/about#leadership" secondary>Leadership & governance</ActionLink></Section>
+    <Section id="child-protection" eyebrow="Child protection & photo consent" title="The best interests of the child come first" tone="yellow"><div className="prose"><DraftNote>These are draft principles for FAE to review and adopt. The approved policy and reporting contact are to be added.</DraftNote><ul className="check-list"><li>We photograph or film a child only with the informed consent of a parent or guardian, and with the child’s agreement where possible.</li><li>We do not publish a child’s full name or exact location with a picture.</li><li>Visitors, volunteers and partners follow our code of conduct and never photograph a child without permission.</li></ul><p className="placeholder-copy">[Named contact, email and phone for reporting a concern. Process for handling reports in confidence.]</p></div></Section>
+    <Section id="privacy" eyebrow="Privacy policy" title="Respect for your information"><div className="prose"><DraftNote>Legal text to be written with FAE’s adviser.</DraftNote><p>The final policy will explain what data the site collects through forms, the newsletter and analytics; why it is collected; how long it is kept; your rights; and who to contact.</p><p>The forms on this local preview do not transmit or store submissions. Contact FAE directly at <a href={`mailto:${contact.email}`}>{contact.email}</a>.</p></div></Section>
+    <CallToAction />
+  </>;
+}

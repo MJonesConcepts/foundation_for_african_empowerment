@@ -1,0 +1,63 @@
+.card:global(.area-card) {
+  --area-header-color: var(--fae-primary);
+  border-top: 0;
+  padding: 0;
+}
+
+.card:nth-child(3n + 2) {
+  --area-header-color: var(--fae-teal);
+}
+
+.card:nth-child(3n) {
+  --area-header-color: var(--fae-green);
+}
+
+.header {
+  padding: 6px 24px;
+  background: var(--area-header-color);
+  color: #fff;
+}
+
+.header h3 {
+  line-height: 1.25;
+}
+
+.header h3 a {
+  display: block;
+  color: #fff;
+  text-decoration: none;
+}
+
+.header h3 a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.header h3 a:focus-visible {
+  outline-color: #fff;
+  outline-offset: 2px;
+}
+
+.body {
+  padding: 24px;
+}
+
+.card .body p {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.card .body :global(.text-link) {
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding-inline: 22px;
+  }
+
+  .body {
+    padding: 22px;
+  }
+}
